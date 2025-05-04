@@ -7,6 +7,8 @@ import LoadingIndicator from './components/LoadingIndicator';
 import PresetQuestions from './components/PresetQuestions';
 import ChatInput from './components/ChatInput';
 import { Message, Preset } from './types';
+import LoginButton from './components/LoginButton';
+import { useAuth } from './contexts/AuthContext';
 
 export default function Home() {
     const [messages, setMessages] = useState<Message[]>([
@@ -20,6 +22,7 @@ export default function Home() {
     const [isLoading, setIsLoading] = useState(false);
     const [presetQuestions, setPresetQuestions] = useState<Preset[]>([]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const { user, isLoggedIn } = useAuth();
 
     // Fetch preset questions
     useEffect(() => {
@@ -86,8 +89,18 @@ export default function Home() {
                     <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
                         Amazon Product Analysis
                     </h1>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
-                        Powered by Keepa API
+                    <div className="flex items-center gap-4">
+                        <div className="text-sm text-gray-500 dark:text-gray-400">
+                            Powered by Keepa API
+                        </div>
+                        {isLoggedIn && user && (
+                            <div className="text-sm text-gray-700 dark:text-gray-300 hidden sm:block">
+                                Welcome, {user.firstName}
+                            </div>
+                        )}
+                        <div className="text-sm">
+                            <LoginButton />
+                        </div>
                     </div>
                 </div>
             </header>
