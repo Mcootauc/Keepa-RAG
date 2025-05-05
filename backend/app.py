@@ -1,84 +1,45 @@
+from flask import Flask, request, jsonify
 import os
+from services.keepa.keepa_query_service import answer_question, set_db_path  # Import the function we'll create
 
-from flask import Flask
-from flask_cors import CORS
-from flask_jwt_extended import JWTManager
-from flask_sqlalchemy import SQLAlchemy
+app = Flask(__name__)
 
-# Initialize extensions
-db = SQLAlchemy()
-jwt = JWTManager()
+# Set the correct database path relative to the backend directory (project root)
+backend_root = os.path.dirname(os.path.abspath(__file__))  # This is the backend directory
+db_path = os.path.join(backend_root, 'data/keepa_database.db')
+set_db_path(db_path)  # Set the DB path before using the service
 
+@app.route('/answer', methods=['POST'])
+def get_answer():
+    """
+    Endpoint that receives a question in JSON format and returns the answer
+    using the answer_question function from the existing module.
+    
+    Expected JSON format:
+    {
+        "question": "Your question here"
+    }
+    """
+    try:
+        # Get the JSON data from the request
+        data = request.get_json()
+        
+        # Check if question is provided
+        if 'question' not in data:
+            return jsonify({"error": "No question provided"}), 400
+        
+        # Get the question from the request
+        question = data['question']
+        
+        # Get the answer using the existing answer_question function
+        answer = answer_question(question)
+        
+        # Return the answer as JSON
+        return jsonify(answer)  # Return the full answer object
+    
+    except Exception as e:
+        # Handle any errors
+        return jsonify({"error": str(e)}), 500
 
-def create_app(config=None):
-    app = Flask(__name__)
-
-    # Load configuration
-    app.config.from_object("config.Config")
-    if config:
-        app.config.update(config)
-
-    # Configure database
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///basilboys.db"
-    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-
-    # Configure JWT
-    app.config["JWT_SECRET_KEY"] = os.environ.get("JWT_SECRET_KEY", "dev-secret-key")
-    app.config["JWT_ACCESS_TOKEN_EXPIRES"] = 3600  # 1 hour
-
-    # Initialize extensions with app
-    db.init_app(app)
-    jwt.init_app(app)
-    CORS(app)
-
-    # Import and register blueprints
-    from routes.auth import auth_bp
-    from routes.chat import chat_bp
-    from routes.keepa import keepa_bp
-
-    app.register_blueprint(auth_bp, url_prefix="/api/auth")
-    app.register_blueprint(chat_bp, url_prefix="/api/chat")
-    app.register_blueprint(keepa_bp, url_prefix="/api/keepa")
-
-    # Create database tables
-    with app.app_context():
-        db.create_all()
-
-    # Error handlers
-    @app.errorhandler(404)
-    def not_found_error(error):
-        return {
-            "error": "Not Found",
-            "message": "The requested URL was not found on the server.",
-        }, 404
-
-    @app.errorhandler(500)
-    def internal_error(error):
-        return {
-            "error": "Internal Server Error",
-            "message": "An unexpected error occurred.",
-        }, 500
-
-    @app.errorhandler(400)
-    def bad_request_error(error):
-        return {
-            "error": "Bad Request",
-            "message": error.description or "Invalid request received.",
-        }, 400
-
-    @app.route("/")
-    def index():
-        return {"message": "Welcome to BasilBoys Chat API!"}
-
-    return app
-
-
-if __name__ == "__main__":
-    app = create_app()
-    host = os.environ.get("FLASK_RUN_HOST", "0.0.0.0")
-    port = int(os.environ.get("FLASK_RUN_PORT", 5000))
-    app.run(
-        host=host,
-        port=port,
-        debug=os.environ.get("FLASK_DEBUG", "True").lower() == "true",
-    )
+if __name__ == '__main__':
+    app.run(debug=True)
