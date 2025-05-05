@@ -1,0 +1,3 @@
+-   remove signup
+-   session management - save chat history and it’s fine if the history disappears on refresh
+-   use /answer endpoint for questions

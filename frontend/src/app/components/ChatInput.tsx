@@ -15,12 +15,12 @@ const ChatInput: React.FC<ChatInputProps> = ({
 }) => {
     return (
         <div className="flex items-end gap-2">
-            <div className="flex-1 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 overflow-hidden">
+            <div className="flex-1 border border-[var(--gray)] rounded-lg bg-[var(--gray)] overflow-hidden">
                 <textarea
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     placeholder="Send a message..."
-                    className="w-full px-3 py-2 outline-none bg-transparent resize-none text-gray-900 dark:text-white"
+                    className="w-full px-3 py-2 outline-none bg-transparent resize-none text-white"
                     style={{ minHeight: '56px', maxHeight: '200px' }}
                     rows={1}
                     onKeyDown={(e) => {
@@ -34,7 +34,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
             <button
                 onClick={onSubmit}
                 disabled={disabled}
-                className="p-3 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white transition-colors"
+                className="p-3 cursor-pointer rounded-lg bg-[var(--green)] hover:bg-[var(--green-hover)] disabled:bg-[var(--gray)] disabled:cursor-not-allowed text-white transition-colors"
             >
                 <svg
                     viewBox="0 0 24 24"
@@ -44,7 +44,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
                 >
                     <path
                         d="M20 12L4 4L6 12M20 12L4 20L6 12M20 12H6"
-                        stroke="currentColor"
+                        stroke="var(--black)"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"

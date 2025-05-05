@@ -13,17 +13,17 @@ const PresetQuestions: React.FC<PresetQuestionsProps> = ({
     if (presets.length === 0) return null;
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {presets.map((question, index) => (
                 <button
                     key={index}
-                    className="text-left p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="text-left p-3 border-l-2 border-b-2 border-l-[var(--green)] border-b-[var(--green)] rounded-lg bg-[var(--gray)] cursor-pointer transition-all hover:-translate-y-0.5 hover:translate-x-0.5"
                     onClick={() => onSelectPreset(question.prompt)}
                 >
-                    <div className="font-medium text-gray-900 dark:text-white">
+                    <div className="font-medium text-white">
                         {question.title}
                     </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
+                    <div className="text-sm text-gray-400 line-clamp-2">
                         {question.prompt}
                     </div>
                 </button>

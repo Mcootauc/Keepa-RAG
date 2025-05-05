@@ -7,8 +7,6 @@ import LoadingIndicator from './components/LoadingIndicator';
 import PresetQuestions from './components/PresetQuestions';
 import ChatInput from './components/ChatInput';
 import { Message, Preset } from './types';
-import LoginButton from './components/LoginButton';
-import { useAuth } from './contexts/AuthContext';
 
 export default function Home() {
     const [messages, setMessages] = useState<Message[]>([
@@ -22,7 +20,6 @@ export default function Home() {
     const [isLoading, setIsLoading] = useState(false);
     const [presetQuestions, setPresetQuestions] = useState<Preset[]>([]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
-    const { user, isLoggedIn } = useAuth();
 
     // Fetch preset questions
     useEffect(() => {
@@ -82,31 +79,23 @@ export default function Home() {
     };
 
     return (
-        <div className="flex flex-col h-screen bg-gray-50 dark:bg-gray-900">
+        <div className="flex flex-col h-screen bg-gray-900">
             {/* Header */}
-            <header className="py-4 px-6 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+            <header className="py-4 px-6 border-b border-[var(--gray)] bg-[var(--black)]">
                 <div className="max-w-5xl mx-auto flex justify-between items-center">
-                    <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+                    <h1 className="text-xl font-bold text-[var(--green)]">
                         Basil Boys Chat
                     </h1>
                     <div className="flex items-center gap-4">
-                        <div className="text-sm text-gray-500 dark:text-gray-400">
-                            Powered by Keepa API
-                        </div>
-                        {isLoggedIn && user && (
-                            <div className="text-sm text-gray-700 dark:text-gray-300 hidden sm:block">
-                                Welcome, {user.firstName}
-                            </div>
-                        )}
-                        <div className="text-sm">
-                            <LoginButton />
+                        <div className="text-md font-semibold text-[var(--white)]">
+                            Powered by RAG 2.0
                         </div>
                     </div>
                 </div>
             </header>
 
             {/* Main Chat Area */}
-            <div className="flex-1 overflow-hidden flex">
+            <div className="flex-1 overflow-hidden flex bg-[var(--black)]">
                 <main className="flex-1 flex flex-col max-w-5xl w-full mx-auto">
                     {/* Messages Container */}
                     <div className="flex-1 overflow-y-auto px-4 py-6">
@@ -122,7 +111,7 @@ export default function Home() {
                     </div>
 
                     {/* Input Area */}
-                    <div className="border-t border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-800">
+                    <div className="p-4 bg-[var(--black)] mb-6">
                         <div className="max-w-5xl mx-auto">
                             <div className="flex flex-col gap-4">
                                 {messages.length === 1 && (

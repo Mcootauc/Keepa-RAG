@@ -13,8 +13,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ role, content }) => {
             <div
                 className={`max-w-[80%] rounded-lg px-4 py-3 ${
                     role === 'user'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white'
+                        ? 'bg-[var(--gray)] text-[var(--white)]'
+                        : 'text-[var(--white)]'
                 }`}
             >
                 <div className="whitespace-pre-wrap">{content}</div>
