@@ -1,5 +1,14 @@
 import os
 
+import os, dotenv
+dotenv.load_dotenv()
+
+RAW_DIR       = "data"
+SQLITE_PATH   = "keepa.sqlite"
+PINECONE_IDX  = "keepaproducts"
+EMB_MODEL     = "sentence-transformers/all-MiniLM-L6-v2"  # fast 384‑dim
+BATCH_SZ      = 256
+
 
 class Config:
     # Flask configuration
