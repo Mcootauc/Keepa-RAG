@@ -98,7 +98,7 @@ def generate_sql(nl_query, retries=3, extra_retries=2):
     
     while attempt < retries + extra_retries:
         print(f"\nAttempt {attempt+1}/{retries+extra_retries}")
-        sql_block = call_chat("gpt-4o-mini", system_prompt, user_prompt)
+        sql_block = call_chat("gpt-4o", system_prompt, user_prompt)
         sql = _extract_sql(sql_block)
         print(f"Extracted SQL: {sql}")
         
