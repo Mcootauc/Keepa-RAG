@@ -11,9 +11,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ role, content }) => {
 
         let currentIndex = 0;
 
-        // First, check for properly formatted product mentions with metadata
-        const productRegex =
-            /\*\*([^*]+)\*\*(:|\s)([^[]*?)(\[metadata: ({[^}]+})\]|$)/g;
+        // Updated regex to better handle product mentions with metadata
+        // This fixes the issue with capturing the metadata correctly
+        const productRegex = /\*\*([^*]+)\*\*(?:\s*)(.*?)(?:\[metadata:\s*({.*?})\]|$)/g;
         let match;
 
         while ((match = productRegex.exec(text)) !== null) {
@@ -24,13 +24,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ role, content }) => {
 
             // Extract product info
             const productName = match[1].trim();
-            const description = match[3] ? match[3].trim() : '';
+            const description = match[2] ? match[2].trim() : '';
+            const metadataStr = match[3];
 
             try {
                 // If metadata is available
-                if (match[5]) {
+                if (metadataStr) {
                     // Parse metadata JSON
-                    const metadataJson = JSON.parse(match[5]);
+                    const metadataJson = JSON.parse(metadataStr);
                     const asin = metadataJson.asin;
                     const images = metadataJson.images || [];
 
@@ -94,8 +95,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ role, content }) => {
 
                 // Update current index to end of this match
                 currentIndex = match.index + match[0].length;
-            } catch {
+            } catch (error) {
                 // If metadata parsing fails, just add the raw text
+                console.error("Error parsing product metadata:", error);
                 result.push(match[0]);
                 currentIndex = match.index + match[0].length;
             }

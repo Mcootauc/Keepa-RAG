@@ -29,6 +29,7 @@ openai.api_key = os.getenv("OPENAI_API_KEY")
 SQL_PROMPT_TEMPLATE = """SYSTEM:
 You are "Keepa-SQL-Compiler", an expert that converts plain-English questions
 into **one** valid, read-only SQLite query for the single table `keepaproducts`.
+The output from this one query will be used to answer the user's question, so it must be correct and it must be one query that can be executed (you cannot run multiple queries).
 
 — Allowed columns (exact spelling) —
 id, locale, category, asin, title, image,
@@ -48,7 +49,7 @@ for category:
 
 **Never invent new literal values.**
 If the user supplies an unknown category, do **not** add a WHERE clause on
-`category`; answer the intent using other numeric criteria instead.
+`category`; answer the intent using other numeric criteria instead or say that you don't have data for that category.
 
 Strict output rules:
 1. Reply with only SQL inside a ```sql … ``` block.
@@ -69,6 +70,7 @@ Rules for your response:
 • Whenever you mention a specific product, append exactly **once** right after its title:
   `[metadata: {"asin": "<asin>", "images": ["<url1>", "<url2>", …]}]`
   - `images` is the semicolon-separated `image` column split into an array.
+• Whenever you mention a product name, always format it in bold by surrounding it with double asterisks (e.g., **Product Name**)
 • Do not output raw tables unless absolutely needed; narrate insights."""
 
 def call_chat(model, system_prompt, user_content, temperature=0):
@@ -98,7 +100,7 @@ def generate_sql(nl_query, retries=3, extra_retries=2):
     
     while attempt < retries + extra_retries:
         print(f"\nAttempt {attempt+1}/{retries+extra_retries}")
-        sql_block = call_chat("gpt-4o", system_prompt, user_prompt)
+        sql_block = call_chat("gpt-4.1", system_prompt, user_prompt)
         sql = _extract_sql(sql_block)
         print(f"Extracted SQL: {sql}")
         
@@ -173,7 +175,7 @@ def generate_answer(nl_query, rows_df):
     user_msg = json.dumps({"question": nl_query, "rows": rows_json}, indent=2)
     
     print(f"\n--- GENERATING FINAL ANSWER ---")
-    return call_chat("gpt-4o", system_prompt, user_msg, temperature=0.2)
+    return call_chat("gpt-4.1", system_prompt, user_msg, temperature=0.2)
 
 # —— Entry point -------------------------------------------------------------
 def answer_question(nl_query):

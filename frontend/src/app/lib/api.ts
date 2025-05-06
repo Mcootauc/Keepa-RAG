@@ -64,16 +64,20 @@ export async function getPresets(): Promise<PresetsResponse> {
         return {
             presets: [
                 {
-                    title: 'Product Performance Analysis',
-                    prompt: 'Which electronics products will perform better over the next year based on Keepa data?',
+                    title: 'Electronics Performance Analysis',
+                    prompt: 'Perform a market analysis on the electronics market',
                 },
                 {
-                    title: 'Price History Analysis',
-                    prompt: "What's the price history of the latest iPhone model and when is the best time to buy?",
+                    title: 'Money Maker',
+                    prompt: "Which product has the potential to make the most money?",
                 },
                 {
-                    title: 'Bestseller Prediction',
-                    prompt: 'Based on Keepa trends, which smart home products are likely to become bestsellers next month?',
+                    title: 'Trend Prediction',
+                    prompt: 'Which product has the most potential for growth?',
+                },
+                {
+                    title: 'Safe Bet',
+                    prompt: 'Which product is the safest bet to sell?',
                 },
             ],
         };
