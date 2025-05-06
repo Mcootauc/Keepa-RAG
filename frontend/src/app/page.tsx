@@ -7,6 +7,7 @@ import LoadingIndicator from './components/LoadingIndicator';
 import PresetQuestions from './components/PresetQuestions';
 import ChatInput from './components/ChatInput';
 import { Message, Preset } from './types';
+import Link from 'next/link';
 
 export default function Home() {
     const [messages, setMessages] = useState<Message[]>([
@@ -44,6 +45,25 @@ export default function Home() {
         scrollToBottom();
     }, [messages]);
 
+    // Format chat history for API request
+    const formatChatHistory = () => {
+        let history = '';
+
+        // Skip the first welcome message
+        const messagesToFormat = messages.slice(1);
+
+        if (messagesToFormat.length === 0) return '';
+
+        for (const message of messagesToFormat) {
+            const prefix =
+                message.role === 'user' ? 'User: ' : 'ChatGPT said: "';
+            const suffix = message.role === 'user' ? '' : '"';
+            history += `${prefix}${message.content}${suffix}\n`;
+        }
+
+        return history.trim();
+    };
+
     // Handle sending a message
     const handleSend = async () => {
         if (input.trim() === '') return;
@@ -54,8 +74,11 @@ export default function Home() {
         setInput('');
         setIsLoading(true);
 
+        // Format chat history for API
+        const history = formatChatHistory();
+
         try {
-            const data = await sendChatMessage(userInput);
+            const data = await sendChatMessage(userInput, history);
 
             // Add the assistant's response
             const assistantMessage: Message = {
@@ -83,9 +106,17 @@ export default function Home() {
             {/* Header */}
             <header className="py-4 px-6 border-b border-[var(--gray)] bg-[var(--black)]">
                 <div className="max-w-5xl mx-auto flex justify-between items-center">
-                    <h1 className="text-xl font-bold text-[var(--green)]">
+                    {/* Logo that reloads the page */}
+                    <Link
+                        href="/"
+                        className="text-xl font-bold text-[var(--green)]"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            window.location.reload();
+                        }}
+                    >
                         Basil Boys Chat
-                    </h1>
+                    </Link>
                     <div className="flex items-center gap-4">
                         <div className="text-md font-semibold text-[var(--white)]">
                             Powered by RAG 2.0
@@ -98,7 +129,7 @@ export default function Home() {
             <div className="flex-1 overflow-hidden flex bg-[var(--black)]">
                 <main className="flex-1 flex flex-col max-w-5xl w-full mx-auto">
                     {/* Messages Container */}
-                    <div className="flex-1 overflow-y-auto px-4 py-6">
+                    <div className="flex-1 overflow-y-auto px-4 py-6 bg-[var(--black)] no-scrollbarbackground">
                         {messages.map((message, index) => (
                             <ChatMessage
                                 key={index}

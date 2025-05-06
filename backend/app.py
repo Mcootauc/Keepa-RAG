@@ -1,8 +1,10 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS  # Import Flask-CORS
 import os
 from services.keepa.keepa_query_service import answer_question, set_db_path  # Import the function we'll create
 
 app = Flask(__name__)
+CORS(app)  # Enable CORS for all routes
 
 # Set the correct database path relative to the backend directory (project root)
 backend_root = os.path.dirname(os.path.abspath(__file__))  # This is the backend directory
