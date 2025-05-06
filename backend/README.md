@@ -68,15 +68,7 @@ The backend receives questions from the frontend chat interface, queries relevan
     Create a file named `.env` in the `backend` directory and add your API keys:
 
     ```dotenv
-    # Required for Keepa API access (if directly used)
-    # KEEPA_API_KEY=YOUR_KEEPA_API_KEY
-
-    # Required based on console logs for query generation
     OPENAI_API_KEY=YOUR_OPENAI_API_KEY
-
-    # Flask specific settings (optional, defaults are usually fine for dev)
-    FLASK_APP=app.py
-    FLASK_ENV=development
     ```
 
     _Replace `YOUR_..._KEY` with your actual API keys._
