@@ -1,6 +1,6 @@
 # Basil Boys Chat: Intelligent Amazon Product Assistant
 
-[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/) [![Flask](https://img.shields.io/badge/framework-Flask-green.svg)](https://flask.palletsprojects.com/) [![React](https://img.shields.io/badge/frontend-React-blue.svg)](https://reactjs.org/) <!-- Assuming React for a modern frontend, adjust if different --> [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) <!-- Assuming MIT license, create a LICENSE file if you choose this -->
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/) [![Flask](https://img.shields.io/badge/framework-Flask-green.svg)](https://flask.palletsprojects.com/) [![Next.js](https://img.shields.io/badge/frontend-Next.js-black.svg?logo=next.js)](https://nextjs.org/) <!-- Assuming MIT license, create a LICENSE file if you choose this --> [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Basil Boys Chat is a full-stack application designed to provide intelligent insights and answers to user queries about Amazon products. It leverages a Python Flask backend, a modern frontend (details to be confirmed), and integrates with external APIs like Keepa for real-time product data and OpenAI for advanced natural language processing.
 
