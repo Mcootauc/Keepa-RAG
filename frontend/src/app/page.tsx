@@ -129,7 +129,7 @@ export default function Home() {
             <div className="flex-1 overflow-hidden flex bg-[var(--black)]">
                 <main className="flex-1 flex flex-col max-w-5xl w-full mx-auto">
                     {/* Messages Container */}
-                    <div className="flex-1 overflow-y-auto px-4 py-6 bg-[var(--black)] no-scrollbarbackground">
+                    <div className="flex-1 overflow-y-auto px-4 py-6 bg-[var(--black)]">
                         {messages.map((message, index) => (
                             <ChatMessage
                                 key={index}
