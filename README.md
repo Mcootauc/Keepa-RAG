@@ -1,39 +1,27 @@
-# Basil Boys Chat: Intelligent Amazon Product Assistant
+# Amazon Product Analysis Chat Interface
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/) [![Flask](https://img.shields.io/badge/framework-Flask-green.svg)](https://flask.palletsprojects.com/) [![Next.js](https://img.shields.io/badge/frontend-Next.js-black.svg?logo=next.js)](https://nextjs.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Basil Boys Chat is a full-stack application designed to provide intelligent insights and answers to user queries about Amazon products. It leverages a Python Flask backend, a Next.js frontend, and integrates with external APIs like Keepa for real-time product data and OpenAI for advanced natural language processing.
+This application provides a ChatGPT-like interface that uses a SQLite database containing Keepa data to enable Retrieval-Augmented Generation (RAG) 2.0for analyzing Amazon products.
 
 ## Overview
 
-The primary goal of Basil Boys Chat is to offer a seamless and intelligent chat interface where users can ask questions about Amazon products in natural language. The system processes these queries, fetches relevant data from sources like the Keepa API and an internal product database, and uses OpenAI's GPT models to generate comprehensive and contextually relevant answers.
-
-## Key Features
-
-- **Natural Language Queries:** Users can ask questions in plain English.
-- **Intelligent Responses:** Utilizes OpenAI's GPT models to understand queries and formulate human-like answers.
-- **Real-time Amazon Data:** Integrates with the Keepa API to access up-to-date product information, pricing history, sales rank, and more.
-- **Internal Database:** Caches and manages product data in a local SQLite database for efficiency and historical analysis.
-- **ChatGPT-like Interface:** Provides a user-friendly chat interface built with Next.js.
-- **Preset Questions:** Offers users a starting point with predefined common queries.
-- **Retrieval-Augmented Generation (RAG):** Enhances AI responses with specific product data.
-- **Scalable Backend:** Built with Flask, a lightweight and flexible Python web framework.
-
-## Significance
-
-In the rapidly evolving e-commerce landscape, accessing and interpreting vast amounts of product data can be challenging. Basil Boys Chat aims to simplify this by:
-
-- **Empowering Users:** Providing a powerful yet easy-to-use tool for Amazon product research.
-- **Data-Driven Insights:** Enabling users to make informed decisions based on comprehensive data and AI-generated insights.
-- **Showcasing AI Integration:** Demonstrating a practical application of large language models (LLMs) and external API integrations in a real-world scenario.
-- **Extensible Platform:** The modular design (frontend/backend) allows for future enhancements and integrations.
+The application consists of a Flask backend API that integrates with OpenAI to provide intelligent responses to user queries about Amazon products stored in a SQLite database, and a Next.js frontend that provides a user-friendly chat interface.
 
 ## Project Structure
 
 The project is organized into two main components:
 
 - `frontend/`: Contains the Next.js user interface code. See `frontend/README.md` for detailed frontend setup.
-- `backend/`: Houses the Flask API server, data processing logic, and integrations with Keepa and OpenAI. See `backend/README.md` for detailed backend setup and API documentation.
+- `backend/`: Houses the Flask API server, data processing logic, and integrations with OpenAI. See `backend/README.md` for detailed backend setup and API documentation.
+
+## Features
+
+- **Natural Language Queries:** Users can ask questions about Amazon products in plain English
+- **ChatGPT-like Interface:** User-friendly chat interface built with Next.js
+- **Database-Driven Analysis:** Uses a SQLite database (`data/keepa_database.db`) containing Keepa data for product information
+- **AI-Powered Responses:** Leverages OpenAI's GPT models to interpret questions and generate informative answers
+- **Retrieval-Augmented Generation:** Enhances AI responses with specific product data from the database
 
 ## Getting Started
 
